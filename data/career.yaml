@@ -1,0 +1,21 @@
+# The short timeline on the home page. The full story lives in the Resume repo
+# (resume.md → resume.pdf); update this when that changes, about once a year.
+- when: 2025 → now
+  org: Fay
+  role: Staff Engineer, Office of the CTO
+  summary: Continuous deploys (3× per dev), chat API off Chime with zero downtime, SOC2 Type 2 in 120 days.
+- when: "2024"
+  org: Founder
+  role: Sport Sage & friends
+  summary: LLM video analysis for athletic coaching, plus other experiments.
+- when: 2020 → 2024
+  org: ngrok
+  role: Director of Engineering
+  summary: Grew engineering from 9 to 30+, ran $300k/month of infrastructure, cut incident MTTR from 3 hours to 10 minutes.
+- when: 2018 → 2020
+  org: Karat
+  role: Engineering Leader
+  summary: 20% COGS reduction; tens of thousands of interviews.
+- when: 2013 → 2018
+  org: Google Cloud · Amazon
+  summary: Where it all lifted off.

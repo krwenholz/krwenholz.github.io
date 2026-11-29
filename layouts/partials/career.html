@@ -1,0 +1,13 @@
+{{/* The short career timeline. Edit data/career.yaml when the resume changes. */}}
+<section class="block">
+  <h2 class="label reveal">flight path</h2>
+  <ul class="career">
+    {{ range $i, $r := site.Data.career }}
+    <li class="reveal" style="--i:{{ add $i 1 }}">
+      <span class="when">{{ $r.when }}</span>
+      <div><b>{{ $r.org }}</b>{{ with $r.role }} · {{ . }}{{ end }}{{ with $r.summary }}<p>{{ . }}</p>{{ end }}</div>
+    </li>
+    {{ end }}
+  </ul>
+  <p class="more reveal"><a href="{{ partialCached "resume-link.html" . }}">the whole resume →</a></p>
+</section>

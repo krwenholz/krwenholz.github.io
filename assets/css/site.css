@@ -1,0 +1,209 @@
+/* ==========================================================================
+   Palettes
+   Each theme fills the Base16 slots (00–07 shades from background to
+   foreground, 08–0F accents), so any other base16 scheme can be dropped in.
+   --fin and --flame colour the rocket.
+   ========================================================================== */
+[data-theme="b16-light"] {
+  --b00: #f8f8f8; --b01: #e8e8e8; --b02: #d8d8d8; --b03: #b8b8b8;
+  --b04: #585858; --b05: #383838; --b07: #181818;
+  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0B: #a1b56c;
+  --b0C: #86c1b9; --b0D: #7cafc2; --b0E: #ba8baf;
+  --fin: #a16946; --flame: #e8b04a;
+}
+[data-theme="sol-light"] {
+  --b00: #fdf6e3; --b01: #eee8d5; --b02: #d9d2bf; --b03: #93a1a1;
+  --b04: #657b83; --b05: #586e75; --b07: #002b36;
+  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0B: #859900;
+  --b0C: #2aa198; --b0D: #268bd2; --b0E: #6c71c4;
+  --fin: #cb4b16; --flame: #b58900;
+}
+[data-theme="b16-dark"] {
+  --b00: #181818; --b01: #282828; --b02: #383838; --b03: #585858;
+  --b04: #b8b8b8; --b05: #d8d8d8; --b07: #f8f8f8;
+  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0B: #a1b56c;
+  --b0C: #86c1b9; --b0D: #7cafc2; --b0E: #ba8baf;
+  --fin: #a16946; --flame: #f7ca88;
+}
+[data-theme="sol-dark"] {
+  --b00: #002b36; --b01: #073642; --b02: #0d4a59; --b03: #586e75;
+  --b04: #839496; --b05: #93a1a1; --b07: #fdf6e3;
+  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0B: #859900;
+  --b0C: #2aa198; --b0D: #268bd2; --b0E: #6c71c4;
+  --fin: #cb4b16; --flame: #b58900;
+}
+
+/* ==========================================================================
+   Motion tokens
+   One springy curve (overshoots a little, then settles) for things that react
+   to the visitor, and one plain ease-out for things entering the page.
+   ========================================================================== */
+:root {
+  --spring: cubic-bezier(.34, 1.56, .64, 1);
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--b00);
+  color: var(--b05);
+  font: 17px/1.65 Inconsolata, SFMono-Regular, Menlo, Consolas, monospace;
+  transition: background .3s, color .3s;
+}
+main, .site-nav, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+a { color: var(--b0D); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+a:hover { color: var(--b08); }
+img { max-width: 100%; height: auto; }
+
+/* Nav */
+.site-nav { display: flex; align-items: center; gap: 20px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap; }
+.brand { font-weight: 800; color: var(--b07); text-decoration: none; margin-right: auto; }
+.brand span { color: var(--b08); }
+.site-nav a:not(.brand) { color: var(--b04); text-decoration: none; }
+.site-nav a:not(.brand):hover, .site-nav a[aria-current="page"] { color: var(--b08); }
+
+/* Palette picker: one split dot per theme */
+.palette { display: flex; gap: 6px; }
+.palette button {
+  width: 18px; height: 18px; padding: 0; border-radius: 50%; cursor: pointer;
+  border: 2px solid var(--b03);
+  background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-ac) 50%);
+  transition: transform .25s var(--spring);
+}
+.palette button:hover { transform: scale(1.25); }
+.palette button[aria-pressed="true"] { border-color: var(--b08); }
+
+/* Footer */
+.site-footer {
+  margin-top: 70px; padding-top: 28px; padding-bottom: 60px;
+  border-top: 2px dashed var(--b02); color: var(--b04);
+  display: flex; gap: 20px; flex-wrap: wrap;
+}
+.site-footer a { color: var(--b04); }
+
+/* Hand-drawn buttons */
+.btn {
+  display: inline-block; padding: 8px 16px; color: var(--b07); text-decoration: none;
+  border: 2px solid var(--b05); background: var(--b01);
+  border-radius: 255px 12px 225px 12px / 12px 225px 12px 255px;
+  transition: transform .25s var(--spring);
+}
+.btn:hover { color: var(--b07); transform: rotate(-2deg); }
+.btn.primary { background: var(--b0A); color: #1b1b1b; border-color: #1b1b1b; }
+
+/* ==========================================================================
+   Home: hero
+   ========================================================================== */
+.hero {
+  position: relative; min-height: 56vh;
+  display: grid; grid-template-columns: 1fr 220px; align-items: center; gap: 24px;
+}
+.hero .doodles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--b03); }
+.kicker { color: var(--b0D); }
+.hero h1 { font-size: clamp(40px, 6.5vw, 68px); line-height: 1.05; font-weight: 800; color: var(--b07); margin: 10px 0 16px; }
+.hero h1 em { font-style: normal; color: var(--b09); position: relative; white-space: nowrap; }
+.hero h1 em svg { position: absolute; left: 0; bottom: -.16em; width: 100%; height: .28em; overflow: visible; }
+.hero h1 em path {
+  fill: none; stroke: var(--b08); stroke-width: 4; stroke-linecap: round;
+  stroke-dasharray: 400; stroke-dashoffset: 400;
+  animation: draw .9s .5s var(--ease-out) forwards;
+}
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.lede { color: var(--b04); max-width: 30em; font-size: 18px; }
+.lede p { margin: 0; }
+.cta { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+
+/* Entrance: hero pieces rise in once, staggered by --i */
+.enter { animation: rise .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+
+/* ==========================================================================
+   Rocket
+   The only ambient motion on the page: a slow bob and a two-frame flame flip.
+   Hover or tap for the "boop": the ship hops and the flames stretch, then
+   everything springs back.
+   ========================================================================== */
+.rocket { position: relative; width: 200px; padding: 0; border: 0; background: none; cursor: pointer; justify-self: center; }
+.rocket svg { display: block; width: 100%; overflow: visible; animation: bob 4s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-8px); } }
+.rocket .flame path { fill: none; stroke: var(--flame); stroke-width: 4; stroke-linecap: round; }
+.rocket .flame-a { animation: flip-a .32s steps(1) infinite; }
+.rocket .flame-b { animation: flip-b .32s steps(1) infinite; }
+@keyframes flip-a { 50% { opacity: 0; } }
+@keyframes flip-b { 0% { opacity: 0; } 50% { opacity: 1; } }
+.rocket .ship { transition: transform .5s var(--spring); transform-origin: 100px 150px; }
+.rocket .flames { transition: transform .35s var(--spring); transform-origin: 100px 200px; }
+.rocket:hover .ship, .rocket.boop .ship { transform: translateY(-18px) rotate(4deg); }
+.rocket:hover .flames, .rocket.boop .flames { transform: scaleY(1.45); }
+
+/* ==========================================================================
+   Home: sections
+   ========================================================================== */
+section.block { margin: 56px 0; }
+h2.label { font-size: 15px; font-weight: 600; color: var(--b08); margin: 0 0 16px; }
+h2.label::before { content: "## "; color: var(--b03); }
+
+/* Reveal once on scroll (only when JS is running; see site.js) */
+.js .reveal {
+  opacity: 0; transform: translateY(12px);
+  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 70ms);
+}
+.js .reveal.on { opacity: 1; transform: none; }
+
+.activity { list-style: none; padding: 0; margin: 0; }
+.activity li { display: grid; grid-template-columns: 72px 190px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--b02); }
+.activity time { color: var(--b03); }
+.activity a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.activity span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.career { list-style: none; padding: 0; margin: 0; }
+.career li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; }
+.career .when { color: var(--b03); }
+.career b { color: var(--b07); }
+.career p { color: var(--b04); margin: 2px 0 0; }
+.more { margin-top: 12px; }
+
+/* ==========================================================================
+   Content pages (posts, projects, readme)
+   ========================================================================== */
+.prose { max-width: 42em; }
+.prose h1 { font-size: 40px; line-height: 1.1; color: var(--b07); margin: 24px 0 8px; }
+.prose .meta { color: var(--b03); margin-bottom: 28px; }
+.prose h2, .prose h3 { color: var(--b07); margin-top: 1.8em; }
+.prose h2::before { content: "## "; color: var(--b03); }
+.prose h3::before { content: "### "; color: var(--b03); }
+.prose img { border-radius: 6px; }
+.prose code { background: var(--b01); padding: 1px 5px; border-radius: 4px; }
+.prose pre { background: var(--b01); padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
+.prose pre code { background: none; padding: 0; }
+.prose blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--b02); color: var(--b04); }
+.post-list { list-style: none; padding: 0; }
+.post-list li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--b02); }
+.post-list time { color: var(--b03); }
+
+/* ==========================================================================
+   Small screens
+   ========================================================================== */
+@media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero .doodles { display: none; }
+  .rocket { width: 150px; }
+  .activity li { grid-template-columns: 60px 1fr; }
+  .activity li span { grid-column: 2; }
+  .career li, .post-list li { grid-template-columns: 1fr; gap: 0; }
+}
+
+/* ==========================================================================
+   Respect the OS "reduce motion" setting: no ambient or entrance motion
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .hero h1 em path { stroke-dashoffset: 0; }
+  .js .reveal { opacity: 1; transform: none; }
+  .rocket .flame-b { opacity: 0; }
+}
