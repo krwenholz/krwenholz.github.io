@@ -19,6 +19,21 @@ To build for production:
 hugo --minify
 ```
 
+## How the pieces fit
+
+- **Look and feel**: `assets/css/site.css`. Colours are Base16 slots, so a new
+  palette is one block of variables. The motion rules are commented at the top.
+- **Home page career timeline**: `data/career.yaml`. Update it when the resume
+  changes (about once a year).
+- **Resume PDF**: pulled from
+  [krwenholz/Resume](https://github.com/krwenholz/Resume) at build time and
+  published at `/resume.pdf`, so a new PDF there shows up on the next build.
+- **"Lately on GitHub"**: fetched from the public GitHub events API at build
+  time. The Publish workflow rebuilds daily to keep it fresh. If the API can't
+  be reached the section is skipped.
+- **krw.dev**: mirrors this repo via the sync job in
+  [krwenholz/krw.dev](https://github.com/krwenholz/krw.dev).
+
 Enjoy the site, and you can even copy my config files
 for your amusement and learning.
 

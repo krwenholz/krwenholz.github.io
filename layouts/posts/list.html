@@ -1,31 +1,11 @@
-<!DOCTYPE html>
-<head>
-  {{ partial "head.html" . }}
-</head>
-<body>
-<div class="container">
-  {{ partial "heading.html" . }}
-
-  <div class="row">
-    <div class="col">
-      {{ .Content }}
-    </div>
-  </div>
-
-  <div class="row">
-    <div class="col">
-      {{ range (.Pages.GroupByDate "2006").Reverse }}
-      <h3>{{ .Key }}</h3>
-
-      <ul>
-        {{ range .Pages }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ end }}
-      </ul>
-      {{ end }}
-    </div>
-  </div>
-
-</div>
-</body>
-</html>
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+  <ul class="post-list">
+    {{ range .Pages.ByDate.Reverse }}
+    <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+    {{ end }}
+  </ul>
+</article>
+{{ end }}

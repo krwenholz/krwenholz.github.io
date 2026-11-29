@@ -1,0 +1,8 @@
+<nav class="site-nav">
+  <a class="brand" href="/">krw<span>▲</span></a>
+  {{ $here := .RelPermalink }}
+  {{ range site.Menus.main }}
+  <a href="{{ .URL }}"{{ if hasPrefix $here .URL }}{{ if ne .URL "/" }} aria-current="page"{{ end }}{{ end }}>{{ .Name }}</a>
+  {{ end }}
+  <div class="palette" id="palette" role="group" aria-label="Colour palette"></div>
+</nav>

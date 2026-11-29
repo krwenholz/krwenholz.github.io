@@ -1,18 +1,26 @@
-<!-- Basic Page Needs
-  ================================================== -->
 <meta charset="utf-8" />
-<title>{{ .Title }} | Kyle R. Wenholz</title>
-<meta name="description" content="{{ .Description }}" />
-<meta name="author" content="Kyle R. Wenholz" />
-<meta
-  name="viewport"
-  content="width=device-width, initial-scale=1, shrink-to-fit=no"
-/>
+<title>{{ if .IsHome }}{{ site.Params.author }}{{ else }}{{ .Title }} | {{ site.Params.author }}{{ end }}</title>
+<meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}" />
+<meta name="author" content="{{ site.Params.author }}" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="canonical" href="{{ .Permalink }}" />
 
-<link href="/css?family=Inconsolata" rel="stylesheet" type="text/css" />
+{{/* Pick the palette before first paint so there's no flash: saved choice, else OS light/dark. */}}
+<script>
+  (function () {
+    var d = document.documentElement, t;
+    try { t = localStorage.getItem('krwTheme'); } catch (e) {}
+    d.dataset.theme = t || (matchMedia('(prefers-color-scheme: dark)').matches ? 'b16-dark' : 'b16-light');
+    d.classList.add('js');
+  })();
+</script>
 
-{{ $sass := resources.Get "sass/base.scss" }}
-{{ $style := $sass | css.Sass | resources.Minify | resources.Fingerprint }}
-<link href="{{ $style.RelPermalink }}" rel="stylesheet" type="text/css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;600;800&display=swap" rel="stylesheet" />
+
+{{ $css := resources.Get "css/site.css" | resources.Minify | resources.Fingerprint }}
+<link href="{{ $css.RelPermalink }}" rel="stylesheet" integrity="{{ $css.Data.Integrity }}" />
 
 <link rel="shortcut icon" href="/favicon.ico" />
+{{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}" />{{ end }}

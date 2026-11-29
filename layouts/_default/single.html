@@ -1,16 +1,7 @@
-<!DOCTYPE html>
-<head>
-  {{ partial "head.html" . }}
-</head>
-<body>
-<div class="container">
-  {{ partial "heading.html" . }}
-
-  <div class="row">
-    <div class="col">
-      {{ .Content }}
-    </div>
-  </div>
-</div>
-</body>
-</html>
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ if .Date }}{{ if eq .Section "posts" }}<div class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "January 2, 2006" }}</time></div>{{ end }}{{ end }}
+  {{ .Content }}
+</article>
+{{ end }}
