@@ -1,17 +1,6 @@
-<!DOCTYPE html>
-<head>
-  {{ partial "head.html" . }}
-</head>
-<body>
-<div class="container">
-  {{ partial "heading.html" . }}
-
-  <div class="row">
-    <div class="col">
-      {{ .Content }}
-    </div>
-  </div>
-
-</div>
-</body>
-</html>
+{{ define "main" }}
+<article class="prose">
+  <h1>{{ .Title }}</h1>
+  {{ .Content }}
+</article>
+{{ end }}

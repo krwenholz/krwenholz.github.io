@@ -1,0 +1,15 @@
+{{/* The short career timeline. Edit data/career.yaml when the resume changes. */}}
+<section class="block">
+  <div class="panel">
+    <h2 class="label">work</h2>
+    <ul class="career">
+      {{ range site.Data.career }}
+      <li>
+        <span class="when">{{ .when }}</span>
+        <div><b>{{ .org }}</b>{{ with .role }} · {{ . }}{{ end }}{{ with .summary }}<p>{{ . }}</p>{{ end }}</div>
+      </li>
+      {{ end }}
+    </ul>
+    <p class="more"><a href="{{ partialCached "resume-link.html" . }}">the whole resume →</a></p>
+  </div>
+</section>

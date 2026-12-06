@@ -14,8 +14,8 @@ Windows are for viewing things side by side. I only recently started getting to
 know these, but they're super useful and make you look like a total badass.
 To create a new window you "split" your current one using the commands
   
- :split <filename optional>
-:vsplit <filename optiona>
+ `:split <filename optional>`
+`:vsplit <filename optiona>`
 
 These split your window horizontally or vertically, respectively, and open the
 current (or a new file) as a buffer in that new "window". To navigate you use

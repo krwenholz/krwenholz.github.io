@@ -1,0 +1,74 @@
+{{/*
+  Recent public GitHub activity, fetched when the site builds (the deploy
+  workflow rebuilds daily). Shows the latest few events, one per repo.
+  If the API can't be reached the section is simply left out.
+  HUGO_GITHUB_TOKEN is optional; with it the API's rate limit is much higher.
+*/}}
+{{ $opts := dict }}
+{{ with getenv "HUGO_GITHUB_TOKEN" }}
+  {{ $opts = dict "headers" (dict "Authorization" (printf "Bearer %s" .)) }}
+{{ end }}
+
+{{ $events := slice }}
+{{ with try (resources.GetRemote site.Params.githubEventsURL $opts) }}
+  {{ with .Err }}
+    {{ warnf "github activity: %s" . }}
+  {{ else with .Value }}
+    {{ $events = .Content | transform.Unmarshal }}
+  {{ end }}
+{{ end }}
+
+{{ $items := slice }}
+{{ $seen := slice }}
+{{ $owner := printf "%s/" site.Params.github }}
+{{ range $events }}
+  {{ $repo := .repo.name }}
+  {{ $created := .created_at }}
+  {{ if and (lt (len $items) 5) (not (in $seen $repo)) }}
+    {{ $msg := "" }}
+    {{ $p := .payload }}
+    {{ if eq .type "PushEvent" }}
+      {{ with $p.commits }}
+        {{ $msg = (index (last 1 .) 0).message }}
+      {{ else }}
+        {{ $msg = printf "pushed to %s" (replace ($p.ref | default "") "refs/heads/" "") }}
+      {{ end }}
+    {{ else if eq .type "PullRequestEvent" }}
+      {{ $msg = printf "%s PR: %s" $p.action ($p.pull_request.title | default (printf "#%v" $p.number)) }}
+    {{ else if eq .type "IssuesEvent" }}
+      {{ $msg = printf "%s issue: %s" $p.action ($p.issue.title | default "") }}
+    {{ else if eq .type "ReleaseEvent" }}
+      {{ $msg = printf "released %s" ($p.release.name | default $p.release.tag_name) }}
+    {{ else if eq .type "CreateEvent" }}
+      {{ if eq $p.ref_type "repository" }}
+        {{ $msg = "created the repo" }}
+      {{ else }}
+        {{ $msg = printf "new %s %s" $p.ref_type $p.ref }}
+      {{ end }}
+    {{ end }}
+    {{ with $msg }}
+      {{ $items = $items | append (dict
+          "repo" (strings.TrimPrefix $owner $repo)
+          "url" (printf "https://github.com/%s" $repo)
+          "msg" (index (split . "\n") 0 | truncate 72)
+          "date" (time $created)) }}
+      {{ $seen = $seen | append $repo }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ with $items }}
+<section class="block">
+  <div class="panel">
+    <h2 class="label">lately on github</h2>
+    <ul class="activity">
+      {{ range . }}
+      <li>
+        <time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "Jan 2" }}</time>
+        <span><a href="{{ .url }}">{{ .repo }}</a> {{ .msg }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+</section>
+{{ end }}

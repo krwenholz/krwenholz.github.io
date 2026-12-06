@@ -1,0 +1,12 @@
+{{/*
+  Returns the URL for the resume PDF. At build time the latest PDF is pulled
+  from the Resume repo and published at /resume.pdf. If that fetch fails
+  (offline, GitHub hiccup), fall back to the PDF's page on GitHub.
+*/}}
+{{ $url := site.Params.resumePage }}
+{{ with try (resources.GetRemote site.Params.resumePDF) }}
+  {{ with .Value }}
+    {{ $url = (resources.Copy "resume.pdf" .).RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ return $url }}

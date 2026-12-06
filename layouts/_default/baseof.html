@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="b16-light">
+<head>
+  {{ partial "head.html" . }}
+</head>
+<body{{ if .IsHome }} class="home"{{ end }}>
+  {{ block "backdrop" . }}{{ end }}
+  {{ partial "nav.html" . }}
+  <main>
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{ partial "footer.html" . }}
+  {{ $js := resources.Get "js/site.js" | resources.Minify | resources.Fingerprint }}
+  <script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+</body>
+</html>

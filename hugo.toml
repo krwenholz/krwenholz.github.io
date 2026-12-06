@@ -1,33 +1,48 @@
-baseURL = "http://www.krwenholz.com"
-title = "Kyle's homepage"
+baseURL = "https://www.krwenholz.com/"
+title = "Kyle R. Wenholz"
 languageCode = "en-us"
+enableGitInfo = true
 
-# Enable syntax highlighting
+[params]
+  author = "Kyle R. Wenholz"
+  description = "Kyle Wenholz: staff engineer, team builder, occasional woodworker."
+  email = "kyle@krwenholz.com"
+  github = "krwenholz"
+  linkedin = "https://www.linkedin.com/in/kyle-wenholz/"
+  # Pulled at build time and published at /resume.pdf
+  resumePDF = "https://raw.githubusercontent.com/krwenholz/Resume/main/resume.pdf"
+  # Fallback link if the PDF can't be fetched
+  resumePage = "https://github.com/krwenholz/Resume/blob/main/resume.pdf"
+  githubEventsURL = "https://api.github.com/users/krwenholz/events/public?per_page=50"
+
+[[menus.main]]
+  name = "projects"
+  url = "/projects/"
+  weight = 1
+[[menus.main]]
+  name = "posts"
+  url = "/posts/"
+  weight = 2
+[[menus.main]]
+  name = "readme"
+  url = "/readme/"
+  weight = 3
+
+# Remote fetches (GitHub activity, resume PDF) are cached briefly for local
+# `hugo server`; CI always starts with an empty cache.
+[caches.getresource]
+  maxAge = "1h"
+
 [markup]
   [markup.highlight]
-    # Use Chroma for syntax highlighting (Hugo's built-in)
     codeFences = true
     guessSyntax = false
-    lineNos = false
-    lineNumbersInTable = true
     noClasses = true
     style = "solarized-light"
     tabWidth = 4
+  [markup.goldmark.renderer]
+    unsafe = true
 
-# Output formats
 [outputs]
   home = ["HTML", "RSS"]
   section = ["HTML", "RSS"]
-
-# Pagination
-[params]
-  # Custom parameters can go here
-
-# Enable emoji support if needed
-enableEmoji = false
-
-# Enable Git info for lastmod dates
-enableGitInfo = true
-
-# Disable taxonomy pages we don't need
-disableKinds = []

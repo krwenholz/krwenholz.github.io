@@ -1,28 +1,28 @@
-<!DOCTYPE html>
-<head>
-  {{ partial "head.html" . }}
-</head>
-<body>
-<div class="container">
-  {{ partial "heading.html" . }}
+{{ define "backdrop" }}{{ partial "loop-map.html" . }}{{ end }}
 
-  <div class="row align-items-center justify-content-start pb-4">
-    <div class="col-3">
-      <image
-        src="/images/rocketship.png"
-        alt=""
-        loading="lazy"
-        />
+{{ define "main" }}
+<section class="hero">
+  <div class="panel">
+    <div class="kicker">$ whoami</div>
+    <h1>{{ site.Params.author }}</h1>
+    <div class="lede">{{ .Content }}</div>
+    <div class="cta">
+      <a class="btn primary" href="{{ partialCached "resume-link.html" . }}">resume.pdf →</a>
+      <a class="btn" href="https://github.com/{{ site.Params.github }}">github</a>
     </div>
+    {{ with site.Data.loop }}<p class="hint">↓ {{ .miles }} miles around Point Defiance, clockwise. <a href="#about-this-page">What's this?</a></p>{{ end }}
   </div>
+</section>
 
-  <div class="row">
-    <div class="col">
-      {{ .Content }}
-    </div>
+{{ partial "github-activity.html" . }}
+{{ partial "career.html" . }}
+
+{{ with site.GetPage "/about-this-page" }}
+<section class="block" id="about-this-page">
+  <div class="panel">
+    <h2 class="label">about this page</h2>
+    <div class="about">{{ .Content }}</div>
   </div>
-
-  {{ partial "footer.html" . }}
-</div>
-</body>
-</html>
+</section>
+{{ end }}
+{{ end }}
