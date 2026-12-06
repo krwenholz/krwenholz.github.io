@@ -22,7 +22,14 @@ hugo --minify
 ## How the pieces fit
 
 - **Look and feel**: `assets/css/site.css`. Colours are Base16 slots, so a new
-  palette is one block of variables. The motion rules are commented at the top.
+  palette is one block of variables. `assets/js/site.js` has the palette
+  picker and the scroll-driven run on the home page.
+- **The home page map**: `data/loop.json`, drawn by
+  `layouts/partials/loop-map.html`. It's generated once from OpenStreetMap and
+  USGS elevation data by `tools/map/build_map.py` (see the top of that file
+  for how to run it); only re-run it to change the route or the map.
+- **About this page**: `content/about-this-page/index.md`, shown at the
+  bottom of the home page.
 - **Home page career timeline**: `data/career.yaml`. Update it when the resume
   changes (about once a year).
 - **Resume PDF**: pulled from

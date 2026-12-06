@@ -3,7 +3,8 @@
 <head>
   {{ partial "head.html" . }}
 </head>
-<body>
+<body{{ if .IsHome }} class="home"{{ end }}>
+  {{ block "backdrop" . }}{{ end }}
   {{ partial "nav.html" . }}
   <main>
     {{ block "main" . }}{{ end }}

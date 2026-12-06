@@ -59,15 +59,16 @@
 
 {{ with $items }}
 <section class="block">
-  <h2 class="label reveal">lately on github</h2>
-  <ul class="activity">
-    {{ range $i, $e := . }}
-    <li class="reveal" style="--i:{{ add $i 1 }}">
-      <time datetime="{{ $e.date.Format "2006-01-02" }}">{{ $e.date.Format "Jan 2" }}</time>
-      <a href="{{ $e.url }}">{{ $e.repo }}</a>
-      <span>{{ $e.msg }}</span>
-    </li>
-    {{ end }}
-  </ul>
+  <div class="panel">
+    <h2 class="label">lately on github</h2>
+    <ul class="activity">
+      {{ range . }}
+      <li>
+        <time datetime="{{ .date.Format "2006-01-02" }}">{{ .date.Format "Jan 2" }}</time>
+        <span><a href="{{ .url }}">{{ .repo }}</a> {{ .msg }}</span>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
 </section>
 {{ end }}

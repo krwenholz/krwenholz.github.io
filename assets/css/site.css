@@ -2,46 +2,35 @@
    Palettes
    Each theme fills the Base16 slots (00–07 shades from background to
    foreground, 08–0F accents), so any other base16 scheme can be dropped in.
-   --fin and --flame colour the rocket.
    ========================================================================== */
 [data-theme="b16-light"] {
   --b00: #f8f8f8; --b01: #e8e8e8; --b02: #d8d8d8; --b03: #b8b8b8;
   --b04: #585858; --b05: #383838; --b07: #181818;
-  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0B: #a1b56c;
-  --b0C: #86c1b9; --b0D: #7cafc2; --b0E: #ba8baf;
-  --fin: #a16946; --flame: #e8b04a;
+  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0D: #7cafc2;
 }
 [data-theme="sol-light"] {
   --b00: #fdf6e3; --b01: #eee8d5; --b02: #d9d2bf; --b03: #93a1a1;
   --b04: #657b83; --b05: #586e75; --b07: #002b36;
-  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0B: #859900;
-  --b0C: #2aa198; --b0D: #268bd2; --b0E: #6c71c4;
-  --fin: #cb4b16; --flame: #b58900;
+  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0D: #268bd2;
 }
 [data-theme="b16-dark"] {
   --b00: #181818; --b01: #282828; --b02: #383838; --b03: #585858;
   --b04: #b8b8b8; --b05: #d8d8d8; --b07: #f8f8f8;
-  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0B: #a1b56c;
-  --b0C: #86c1b9; --b0D: #7cafc2; --b0E: #ba8baf;
-  --fin: #a16946; --flame: #f7ca88;
+  --b08: #ab4642; --b09: #dc9656; --b0A: #f7ca88; --b0D: #7cafc2;
 }
 [data-theme="sol-dark"] {
   --b00: #002b36; --b01: #073642; --b02: #0d4a59; --b03: #586e75;
   --b04: #839496; --b05: #93a1a1; --b07: #fdf6e3;
-  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0B: #859900;
-  --b0C: #2aa198; --b0D: #268bd2; --b0E: #6c71c4;
-  --fin: #cb4b16; --flame: #b58900;
+  --b08: #dc322f; --b09: #cb4b16; --b0A: #b58900; --b0D: #268bd2;
 }
 
 /* ==========================================================================
-   Motion tokens
-   One springy curve (overshoots a little, then settles) for things that react
-   to the visitor, and one plain ease-out for things entering the page.
+   Motion
+   Almost everything that moves on this site is driven by the visitor's
+   scroll (see site.js). The rest: a springy curve that overshoots a little
+   for things you hover, and one ambient pulse on the runner.
    ========================================================================== */
-:root {
-  --spring: cubic-bezier(.34, 1.56, .64, 1);
-  --ease-out: cubic-bezier(.22, 1, .36, 1);
-}
+:root { --spring: cubic-bezier(.34, 1.56, .64, 1); }
 
 /* ==========================================================================
    Base
@@ -54,35 +43,36 @@ body {
   font: 17px/1.65 Inconsolata, SFMono-Regular, Menlo, Consolas, monospace;
   transition: background .3s, color .3s;
 }
-main, .site-nav, .site-footer { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+main, .site-nav, .site-footer { position: relative; z-index: 1; max-width: 860px; margin: 0 auto; padding: 0 24px; }
 a { color: var(--b0D); text-decoration-thickness: 1px; text-underline-offset: 3px; }
 a:hover { color: var(--b08); }
 img { max-width: 100%; height: auto; }
 
 /* Nav */
-.site-nav { display: flex; align-items: center; gap: 20px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap; }
+.site-nav { display: flex; align-items: center; gap: 8px 20px; padding-top: 24px; padding-bottom: 24px; flex-wrap: wrap; }
 .brand { font-weight: 800; color: var(--b07); text-decoration: none; margin-right: auto; }
 .brand span { color: var(--b08); }
 .site-nav a:not(.brand) { color: var(--b04); text-decoration: none; }
 .site-nav a:not(.brand):hover, .site-nav a[aria-current="page"] { color: var(--b08); }
 
-/* Palette picker: one split dot per theme */
-.palette { display: flex; gap: 6px; }
+/* Palette picker: one split dot per theme (24px tap target around an 18px dot) */
+.palette { display: flex; }
+.palette:empty { display: none; }
 .palette button {
-  width: 18px; height: 18px; padding: 0; border-radius: 50%; cursor: pointer;
-  border: 2px solid var(--b03);
-  background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-ac) 50%);
+  width: 26px; height: 26px; padding: 4px; border: 0; background: none; cursor: pointer;
   transition: transform .25s var(--spring);
 }
+.palette button::before {
+  content: ""; display: block; width: 18px; height: 18px; border-radius: 50%;
+  border: 2px solid var(--b03);
+  background: linear-gradient(135deg, var(--sw-bg) 50%, var(--sw-ac) 50%);
+}
 .palette button:hover { transform: scale(1.25); }
-.palette button[aria-pressed="true"] { border-color: var(--b08); }
+.palette button[aria-pressed="true"]::before { border-color: var(--b08); }
 
 /* Footer */
-.site-footer {
-  margin-top: 70px; padding-top: 28px; padding-bottom: 60px;
-  border-top: 2px dashed var(--b02); color: var(--b04);
-  display: flex; gap: 20px; flex-wrap: wrap;
-}
+.site-footer { margin-top: 70px; padding-bottom: 60px; color: var(--b04); }
+.site-footer .panel { display: flex; gap: 8px 20px; flex-wrap: wrap; padding-top: 28px; border-top: 2px dashed var(--b02); }
 .site-footer a { color: var(--b04); }
 
 /* Hand-drawn buttons */
@@ -96,84 +86,114 @@ img { max-width: 100%; height: auto; }
 .btn.primary { background: var(--b0A); color: #1b1b1b; border-color: #1b1b1b; }
 
 /* ==========================================================================
-   Home: hero
+   Home
+   The map (below) is fixed behind everything. Words sit on translucent
+   panels so they stay readable whatever part of the map is behind them.
    ========================================================================== */
-.hero {
-  position: relative; min-height: 56vh;
-  display: grid; grid-template-columns: 1fr 220px; align-items: center; gap: 24px;
+.home main, .home .site-nav, .home .site-footer { max-width: 1180px; }
+.home .panel {
+  max-width: 540px; padding: 22px 26px; border-radius: 14px;
+  background: color-mix(in srgb, var(--b00) 86%, transparent);
+  -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
 }
-.hero .doodles { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--b03); }
+.home .site-nav { padding-top: 16px; padding-bottom: 16px; }
+.home .site-nav > * {
+  padding: 2px 8px; border-radius: 8px;
+  background: color-mix(in srgb, var(--b00) 80%, transparent);
+}
+.home .site-footer { margin-top: 0; padding-bottom: 30vh; }
+.home .site-footer .panel { border-top: 0; }
+
+.hero { min-height: calc(100vh - 80px); min-height: calc(100svh - 80px); display: flex; align-items: flex-end; padding-bottom: 7vh; }
 .kicker { color: var(--b0D); }
-.hero h1 { font-size: clamp(40px, 6.5vw, 68px); line-height: 1.05; font-weight: 800; color: var(--b07); margin: 10px 0 16px; }
-.hero h1 em { font-style: normal; color: var(--b09); position: relative; white-space: nowrap; }
-.hero h1 em svg { position: absolute; left: 0; bottom: -.16em; width: 100%; height: .28em; overflow: visible; }
-.hero h1 em path {
-  fill: none; stroke: var(--b08); stroke-width: 4; stroke-linecap: round;
-  stroke-dasharray: 400; stroke-dashoffset: 400;
-  animation: draw .9s .5s var(--ease-out) forwards;
-}
-@keyframes draw { to { stroke-dashoffset: 0; } }
-.lede { color: var(--b04); max-width: 30em; font-size: 18px; }
+.hero h1 { font-size: clamp(36px, 5vw, 60px); line-height: 1.05; font-weight: 800; color: var(--b07); margin: 8px 0 12px; }
+.lede { color: var(--b04); }
 .lede p { margin: 0; }
-.cta { display: flex; gap: 14px; margin-top: 24px; flex-wrap: wrap; }
+.cta { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+.hint { color: var(--b04); font-size: 15px; margin: 14px 0 0; }
+.hint a { color: inherit; }
 
-/* Entrance: hero pieces rise in once, staggered by --i */
-.enter { animation: rise .7s var(--ease-out) both; animation-delay: calc(var(--i, 0) * 90ms); }
-@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-
-/* ==========================================================================
-   Rocket
-   The only ambient motion on the page: a slow bob and a two-frame flame flip.
-   Hover or tap for the "boop": the ship hops and the flames stretch, then
-   everything springs back.
-   ========================================================================== */
-.rocket { position: relative; width: 200px; padding: 0; border: 0; background: none; cursor: pointer; justify-self: center; }
-.rocket svg { display: block; width: 100%; overflow: visible; animation: bob 4s ease-in-out infinite; }
-@keyframes bob { 50% { transform: translateY(-8px); } }
-.rocket .flame path { fill: none; stroke: var(--flame); stroke-width: 4; stroke-linecap: round; }
-.rocket .flame-a { animation: flip-a .32s steps(1) infinite; }
-.rocket .flame-b { animation: flip-b .32s steps(1) infinite; }
-@keyframes flip-a { 50% { opacity: 0; } }
-@keyframes flip-b { 0% { opacity: 0; } 50% { opacity: 1; } }
-.rocket .ship { transition: transform .5s var(--spring); transform-origin: 100px 150px; }
-.rocket .flames { transition: transform .35s var(--spring); transform-origin: 100px 200px; }
-.rocket:hover .ship, .rocket.boop .ship { transform: translateY(-18px) rotate(4deg); }
-.rocket:hover .flames, .rocket.boop .flames { transform: scaleY(1.45); }
-
-/* ==========================================================================
-   Home: sections
-   ========================================================================== */
-section.block { margin: 56px 0; }
-h2.label { font-size: 15px; font-weight: 600; color: var(--b08); margin: 0 0 16px; }
+section.block { margin: 0 0 34vh; }
+h2.label { font-size: 15px; font-weight: 600; color: var(--b08); margin: 0 0 14px; }
 h2.label::before { content: "## "; color: var(--b03); }
 
-/* Reveal once on scroll (only when JS is running; see site.js) */
-.js .reveal {
-  opacity: 0; transform: translateY(12px);
-  transition: opacity .6s var(--ease-out), transform .6s var(--ease-out);
-  transition-delay: calc(var(--i, 0) * 70ms);
-}
-.js .reveal.on { opacity: 1; transform: none; }
-
-.activity { list-style: none; padding: 0; margin: 0; }
-.activity li { display: grid; grid-template-columns: 72px 190px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--b02); }
-.activity time { color: var(--b03); }
-.activity a { text-decoration: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.activity span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-.career { list-style: none; padding: 0; margin: 0; }
-.career li { display: grid; grid-template-columns: 120px 1fr; gap: 16px; padding: 12px 0; }
-.career .when { color: var(--b03); }
+.activity, .career { list-style: none; padding: 0; margin: 0; }
+.activity li, .career li { display: grid; grid-template-columns: 64px 1fr; gap: 12px; padding: 7px 0; border-bottom: 1px dashed var(--b02); }
+.career li { grid-template-columns: 104px 1fr; }
+.activity time, .career .when { color: var(--b04); }
+.activity span { overflow-wrap: anywhere; }
+.activity a { text-decoration: none; }
 .career b { color: var(--b07); }
 .career p { color: var(--b04); margin: 2px 0 0; }
-.more { margin-top: 12px; }
+.more { margin: 12px 0 0; }
+.about p { color: var(--b04); margin: 0 0 1em; }
+.about p:last-child { margin: 0; }
+
+/* ==========================================================================
+   The map
+   Two modes, switched by screen size (site.js uses the same query):
+   - Wide screens: the whole park, right-aligned, as the header. It dims to a
+     backdrop as you scroll.
+   - Everything else (phones either way round, portrait tablets): the map is
+     zoomed in behind the words and slides to keep the runner in view.
+   The base map and the trail are separate layers so dimming one and redrawing
+   the other doesn't repaint both.
+   ========================================================================== */
+.maplayer {
+  position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+  background: color-mix(in srgb, var(--b0D) 9%, var(--b00));
+}
+.cam { position: absolute; top: 0; left: 0; will-change: transform;
+  /* Big enough that ~520 map units span the short side of the screen, and
+     never smaller than the screen. --w/--h are the map's size. */
+  width: max(100vw, 100vh * var(--w) / var(--h), 100vmin * var(--w) / 520);
+  width: max(100vw, 100lvh * var(--w) / var(--h), 100vmin * var(--w) / 520);
+  aspect-ratio: var(--w) / var(--h);
+}
+.cam svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.base { will-change: opacity; }
+.land { fill: var(--b00); }
+.shore { fill: none; stroke: var(--b04); stroke-width: 1.4; stroke-linejoin: round; }
+.minor { fill: none; stroke: var(--b03); stroke-width: .7; opacity: .55; }
+.major { fill: none; stroke: var(--b04); stroke-width: 1.1; opacity: .55; }
+.lbl { font-size: 12px; fill: var(--b04); paint-order: stroke; stroke: var(--b00); stroke-width: 4px; }
+.lbl.end { font-weight: 600; fill: var(--b07); }
+.credit { font-size: 10px; fill: var(--b03); }
+.route, .done { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route { stroke: var(--b04); stroke-width: 2.5; opacity: .7; }
+/* pathLength="1", so the dash is the whole route and --f (0–1) reveals it */
+.done { stroke: var(--b08); stroke-width: 4.5; stroke-dasharray: 1 2; stroke-dashoffset: calc(1 - var(--f, 0)); }
+.dot { fill: var(--b08); stroke: #1b1b1b; stroke-width: 2.5; }
+.ring {
+  fill: none; stroke: var(--b08); stroke-width: 2;
+  transform-box: fill-box; transform-origin: center;
+  animation: ring 2.2s ease-out infinite;
+}
+@keyframes ring { from { transform: scale(.6); opacity: .7; } to { transform: scale(2.4); opacity: 0; } }
+
+/* Mile counter (needs JS) */
+.hud { display: none; }
+.js .hud {
+  display: block; position: fixed; right: 12px; bottom: 12px; z-index: 2;
+  padding: 4px 10px; border-radius: 8px; font-size: 14px; color: var(--b04);
+  background: var(--b00); box-shadow: 0 1px 6px rgb(0 0 0 / .12);
+}
+.hud b { font-size: 20px; color: var(--b07); font-variant-numeric: tabular-nums; }
+
+@media (min-width: 900px) and (min-height: 600px) {
+  .cam { width: 100%; height: 100%; }
+  .hud { right: 20px; bottom: 16px; }
+}
+@media not all and (min-width: 900px), not all and (min-height: 600px) {
+  .lbl:not(.end) { display: none; }
+}
 
 /* ==========================================================================
    Content pages (posts, projects, readme)
    ========================================================================== */
-.prose { max-width: 42em; }
-.prose h1 { font-size: 40px; line-height: 1.1; color: var(--b07); margin: 24px 0 8px; }
-.prose .meta { color: var(--b03); margin-bottom: 28px; }
+.prose { max-width: 42em; overflow-wrap: break-word; }
+.prose h1 { font-size: clamp(30px, 6vw, 40px); line-height: 1.1; color: var(--b07); margin: 24px 0 8px; }
+.prose .meta { color: var(--b04); margin-bottom: 28px; }
 .prose h2, .prose h3 { color: var(--b07); margin-top: 1.8em; }
 .prose h2::before { content: "## "; color: var(--b03); }
 .prose h3::before { content: "### "; color: var(--b03); }
@@ -182,28 +202,23 @@ h2.label::before { content: "## "; color: var(--b03); }
 .prose pre { background: var(--b01); padding: 14px 16px; border-radius: 8px; overflow-x: auto; }
 .prose pre code { background: none; padding: 0; }
 .prose blockquote { margin: 0; padding-left: 16px; border-left: 3px solid var(--b02); color: var(--b04); }
+.prose table { display: block; overflow-x: auto; }
 .post-list { list-style: none; padding: 0; }
 .post-list li { display: grid; grid-template-columns: 110px 1fr; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--b02); }
-.post-list time { color: var(--b03); }
+.post-list time { color: var(--b04); }
 
 /* ==========================================================================
    Small screens
    ========================================================================== */
-@media (max-width: 700px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero .doodles { display: none; }
-  .rocket { width: 150px; }
-  .activity li { grid-template-columns: 60px 1fr; }
-  .activity li span { grid-column: 2; }
+@media (max-width: 560px) {
+  main, .site-nav, .site-footer { padding-left: 14px; padding-right: 14px; }
+  .home .panel { padding: 18px; }
   .career li, .post-list li { grid-template-columns: 1fr; gap: 0; }
 }
 
-/* ==========================================================================
-   Respect the OS "reduce motion" setting: no ambient or entrance motion
-   ========================================================================== */
+/* Respect the OS "reduce motion" setting: no transitions, no pulse.
+   (The map still follows your scroll, but jumps instead of gliding.) */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .hero h1 em path { stroke-dashoffset: 0; }
-  .js .reveal { opacity: 1; transform: none; }
-  .rocket .flame-b { opacity: 0; }
+  .ring { display: none; }
 }

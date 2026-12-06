@@ -1,24 +1,28 @@
+{{ define "backdrop" }}{{ partial "loop-map.html" . }}{{ end }}
+
 {{ define "main" }}
 <section class="hero">
-  {{/* A few static, hand-drawn sky marks: texture without motion */}}
-  <svg class="doodles" aria-hidden="true">
-    <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round" fill="none">
-      <path d="M60 30 h10 M65 25 v10"/><path d="M430 60 h8 M434 56 v8"/><path d="M780 40 h10 M785 35 v10"/>
-      <path d="M560 300 h8 M564 296 v8"/><circle cx="700" cy="250" r="2"/><circle cx="300" cy="340" r="2"/><circle cx="820" cy="180" r="2.5"/>
-    </g>
-  </svg>
-  <div>
-    <div class="kicker enter" style="--i:0">$ whoami</div>
-    <h1 class="enter" style="--i:1">Kyle R. <em>Wenholz<svg viewBox="0 0 300 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12 C60 4 120 18 180 9 S270 6 297 13"/></svg></em></h1>
-    <div class="lede enter" style="--i:2">{{ .Content }}</div>
-    <div class="cta enter" style="--i:3">
+  <div class="panel">
+    <div class="kicker">$ whoami</div>
+    <h1>{{ site.Params.author }}</h1>
+    <div class="lede">{{ .Content }}</div>
+    <div class="cta">
       <a class="btn primary" href="{{ partialCached "resume-link.html" . }}">resume.pdf →</a>
       <a class="btn" href="https://github.com/{{ site.Params.github }}">github</a>
     </div>
+    {{ with site.Data.loop }}<p class="hint">↓ {{ .miles }} miles around Point Defiance, clockwise. <a href="#about-this-page">What's this?</a></p>{{ end }}
   </div>
-  {{ partial "rocket.html" . }}
 </section>
 
 {{ partial "github-activity.html" . }}
 {{ partial "career.html" . }}
+
+{{ with site.GetPage "/about-this-page" }}
+<section class="block" id="about-this-page">
+  <div class="panel">
+    <h2 class="label">about this page</h2>
+    <div class="about">{{ .Content }}</div>
+  </div>
+</section>
+{{ end }}
 {{ end }}

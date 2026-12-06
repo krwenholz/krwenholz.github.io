@@ -1,0 +1,28 @@
+{{/*
+  The home page map: Point Defiance and the usual run, from data/loop.json
+  (regenerate with tools/map/build_map.py). Two stacked SVGs inside one
+  "camera" box: the base map (dims as you scroll) and the trail (redrawn as
+  you scroll). Colours come from the palette, so the map follows the theme.
+*/}}
+{{ with site.Data.loop }}
+<div class="maplayer" aria-hidden="true">
+  <div class="cam" id="cam" style="--w:{{ .width }};--h:{{ .height }}">
+    <svg class="base" viewBox="0 0 {{ .width }} {{ .height }}" preserveAspectRatio="xMaxYMid meet">
+      <path class="land" d="{{ delimit .land "" }}"/>
+      <path class="minor" d="{{ delimit .minor "" }}"/>
+      <path class="major" d="{{ delimit .major "" }}"/>
+      <path class="shore" d="{{ delimit .shore "" }}"/>
+      {{ range .labels }}<text class="lbl" x="{{ .x }}" y="{{ .y }}">{{ .text }}</text>{{ end }}
+      {{ with .start }}<text class="lbl end" x="{{ .x }}" y="{{ .y }}" dx="10" dy="18">{{ .text }}</text>{{ end }}
+      {{ with .finish }}<text class="lbl end" x="{{ .x }}" y="{{ .y }}" dx="-6" dy="22" text-anchor="end">{{ .text }}</text>{{ end }}
+      <text class="credit" x="{{ sub .width 6 }}" y="{{ sub .height 8 }}" text-anchor="end">map data © OpenStreetMap contributors · elevation USGS 3DEP</text>
+    </svg>
+    <svg class="trail" viewBox="0 0 {{ .width }} {{ .height }}" preserveAspectRatio="xMaxYMid meet">
+      <path class="route" id="route" d="{{ .route }}"/>
+      <path class="done" pathLength="1" d="{{ .route }}"/>
+      <g id="runner" transform="translate({{ .start.x }} {{ .start.y }})"><circle class="ring" r="9"/><circle class="dot" r="7"/></g>
+    </svg>
+  </div>
+</div>
+<div class="hud" aria-hidden="true"><b id="mile" data-miles="{{ .miles }}">0.0</b> / {{ .miles }} mi</div>
+{{ end }}
